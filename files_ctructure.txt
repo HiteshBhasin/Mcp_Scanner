@@ -1,0 +1,45 @@
+mcp-security-scanner/
+├── README.md
+├── ROADMAP.md
+├── pyproject.toml              # packaging + the `scan` CLI entry point
+│
+├── mcp_scanner/
+│   ├── __init__.py
+│   ├── cli.py                  # `scan <target>` command (Typer)
+│   ├── scanner.py              # Scanner — orchestrates the whole run
+│   ├── core.py                 # Target + Check interfaces; Inventory, Finding,
+│   │                           #   Report, Observation data classes
+│   ├── connector.py            # Connector (the factory)
+│   │
+│   ├── transports/             # the Target implementers
+│   │   ├── __init__.py
+│   │   ├── stdio.py            # StdioTarget
+│   │   ├── http.py             # HttpTarget
+│   │   └── sse.py              # SseTarget
+│   │
+│   ├── enumerator.py           # Enumerator
+│   ├── prober.py               # DynamicProber
+│   │
+│   ├── checks/                 # the Check implementers + their registry
+│   │   ├── __init__.py
+│   │   ├── base.py             # Check interface + CheckRegistry
+│   │   ├── auth.py             # AuthCheck
+│   │   ├── scope.py            # ScopeCheck
+│   │   └── injection.py        # InjectionCheck
+│   │
+│   └── reporting/
+│       ├── __init__.py
+│       ├── reporter.py         # Reporter
+│       ├── grades.py           # the A–F grading model
+│       └── templates/          # HTML report-card template
+│
+├── tests/
+│   ├── test_connector.py
+│   ├── test_checks.py
+│   └── fixtures/
+│       └── insecure_server.py  # a deliberately-weak MCP server to scan in tests
+│
+├── docs/                       # MkDocs site (Phase 3+)
+└── .github/
+    └── workflows/
+        └── scan.yml            # GitHub Action wrapper (the CI gate)
