@@ -1,0 +1,23 @@
+## 13. The headline result
+
+The sentence you're building toward — fill the blanks with numbers *you* produce:
+
+> I built a dynamic MCP security scanner and audited **N** servers. **X%** exposed
+> tools with no authentication, **Y%** had no per-tool authorization, and **Z%**
+> surfaced untrusted content across a trust boundary — gaps that static, config-only
+> scanners miss. The tool grades each server A–F and outputs specific hardening steps.
+
+That sentence is your blog post, your abstract, and your interview story. Everything
+in this roadmap exists to let you say it truthfully.
+
+## 10. Limitations
+
+Naming these makes the work credible:
+
+- Dynamic behavioral checks are heuristic; report per-check confidence and
+  hand-verified accuracy.
+- The MCP spec is evolving; some findings reflect protocol-level gaps, not
+  server-author mistakes — say which is which.
+- Coverage is a starting set of checks, not exhaustive; the methodology is the
+  contribution, not completeness.
+- The tool reveals posture; it doesn't guarantee security — it reduces unknowns.
